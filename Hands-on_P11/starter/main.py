@@ -28,6 +28,12 @@ def beranda():
     return {"pesan": "API KRS berjalan"}
 
 
+# TODO: GET /halo/{nama} yang membalas pesan sapaan
+@app.get("/halo/{nama}")
+def halo(nama: str):
+    return {"pesan": f"Halo, {nama}! Selamat datang di API KRS."}
+
+
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
 @app.get("/matkul")
 def daftar(sks: int | None = None, batas: int = BATAS):
