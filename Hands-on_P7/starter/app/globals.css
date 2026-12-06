@@ -1,0 +1,132 @@
+/* Warna utama: hsl(36A, 60%, 40%) dengan A = digit terakhir NIM (8) -> hsl(368, 60%, 40%).
+   Nilai hue di CSS dinormalisasi modulo 360, sehingga 368 sama dengan 8. */
+:root {
+  --utama: hsl(368, 60%, 40%);
+  --utama-muda: hsl(368, 60%, 96%);
+  --galat: #8c1515;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: sans-serif;
+  line-height: 1.6;
+  color: #1a1a1a;
+}
+
+a {
+  color: var(--utama);
+}
+
+button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--utama);
+  background: white;
+  color: var(--utama);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--utama);
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[role="alert"] {
+  color: var(--galat);
+}
+
+/* Navigasi bersama */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  border: 1px solid var(--utama);
+  border-radius: 8px;
+  background: var(--utama-muda);
+}
+
+.nav a {
+  color: var(--utama);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.nav-total {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--utama);
+}
+
+/* Tabel KRS */
+.tabel {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+}
+
+.tabel th,
+.tabel td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.tabel th {
+  background: var(--utama-muda);
+  color: var(--utama);
+}
+
+/* Formulir */
+.form {
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+  padding: 16px;
+  border: 1px solid var(--utama);
+  border-radius: 8px;
+}
+
+.form label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.form input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.form input[aria-invalid="true"] {
+  border-color: var(--galat);
+}
+
+.form .galat {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--galat);
+}

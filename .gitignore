@@ -12,6 +12,13 @@ __pycache__/
 .env
 .env.*
 
+# Node.js / Next.js
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-error.log*
+
 # Editor & OS
 .vscode/
 .idea/
