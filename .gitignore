@@ -25,3 +25,7 @@ yarn-error.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Draft jawaban pribadi: sengaja tidak di-commit
+DRAFT-*
+draft-*
