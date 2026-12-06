@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useKrs } from "../../context/KrsContext";
+import { kirimMatkul } from "../../lib/matkul";
 
 const POLA_KODE = /^IF\d{2}-\d{5}$/;
 
@@ -14,6 +15,7 @@ export default function HalamanKrs() {
   const [form, setForm] = useState(AWAL);
   const [galat, setGalat] = useState({});
   const [pesan, setPesan] = useState(null);
+  const [sedangKirim, setSedangKirim] = useState(false);
 
   function ubah(e) {
     const { name, value } = e.target;
@@ -55,7 +57,7 @@ export default function HalamanKrs() {
     return hasil;
   }
 
-  function kirim(e) {
+  async function kirim(e) {
     e.preventDefault();
 
     const nilai = {
@@ -64,6 +66,7 @@ export default function HalamanKrs() {
       sks: form.sks.trim(),
     };
 
+    // Tahap 1: validasi di sisi klien, sama seperti sebelumnya.
     const hasil = validasi(nilai);
     setGalat(hasil);
 
@@ -72,9 +75,34 @@ export default function HalamanKrs() {
       return;
     }
 
-    tambah({ kode: nilai.kode, nama: nilai.nama, sks: Number(nilai.sks) });
-    setForm(AWAL);
-    setPesan(`Mata kuliah ${nilai.nama} berhasil ditambahkan.`);
+    // Tahap 2: kirim ke FastAPI. Server tetap memvalidasi ulang, dan pesan
+    // 422/409 dari server ditampilkan di kolom yang bersangkutan.
+    setSedangKirim(true);
+    setPesan(null);
+    try {
+      const hasilKirim = await kirimMatkul({
+        kode: nilai.kode,
+        nama: nilai.nama,
+        sks: Number(nilai.sks),
+      });
+
+      if (hasilKirim.status === 201) {
+        tambah({
+          kode: hasilKirim.data.kode,
+          nama: hasilKirim.data.nama,
+          sks: Number(hasilKirim.data.sks),
+        });
+        setForm(AWAL);
+        setPesan(`Mata kuliah ${hasilKirim.data.nama} berhasil ditambahkan.`);
+      } else {
+        setGalat(hasilKirim.fieldErrors);
+        setPesan(hasilKirim.pesan);
+      }
+    } catch (err) {
+      setPesan(err.message);
+    } finally {
+      setSedangKirim(false);
+    }
   }
 
   return (
@@ -184,10 +212,14 @@ export default function HalamanKrs() {
         </div>
 
         <div>
-          <button type="submit">Tambah</button>
+          <button type="submit" disabled={sedangKirim}>
+            {sedangKirim ? "Menyimpan..." : "Tambah"}
+          </button>
         </div>
 
-        {pesan && <p role="status">{pesan}</p>}
+        {pesan && (
+          <p role={pesan.startsWith("Mata kuliah") ? "status" : "alert"}>{pesan}</p>
+        )}
       </form>
     </main>
   );

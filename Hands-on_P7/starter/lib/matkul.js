@@ -53,3 +53,58 @@ export async function ambilMatkul() {
 
   return data;
 }
+
+/**
+ * Mengirim mata kuliah baru ke POST {BASE_API}/matkul.
+ *
+ * Hasilnya selalu berupa objek { status, data, fieldErrors }, bukan lemparan
+ * error, supaya pemanggil bisa menampilkan pesan per kolom formulir:
+ * - 201: berhasil, `data` berisi matkul yang tersimpan (termasuk id).
+ * - 409: kode sudah dipakai, pesannya masuk ke `fieldErrors.kode`.
+ * - 422: validasi FastAPI, tiap `detail[i].loc` dipetakan ke nama kolom.
+ *
+ * Hanya kegagalan jaringan yang dilempar sebagai error.
+ */
+export async function kirimMatkul(payload) {
+  const url = `${BASE_API}/matkul`;
+
+  let res;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    throw new Error(
+      `Tidak bisa menghubungi ${url}. Pastikan server FastAPI berjalan dan CORS mengizinkan http://localhost:3000.`,
+    );
+  }
+
+  let data = null;
+  try {
+    data = await res.json();
+  } catch {
+    // 204 atau balasan kosong tidak punya body JSON.
+  }
+
+  const fieldErrors = {};
+  let pesan = null;
+
+  if (res.status === 422 && data && Array.isArray(data.detail)) {
+    // detail[i].loc berbentuk ["body", "sks"]; ambil nama kolom terakhir.
+    for (const d of data.detail) {
+      const kolom = Array.isArray(d.loc) ? d.loc[d.loc.length - 1] : null;
+      if (kolom) fieldErrors[kolom] = d.msg;
+    }
+    pesan = "Data ditolak server. Periksa kembali isian.";
+  } else if (res.status === 409) {
+    fieldErrors.kode = data?.detail ?? "Kode sudah dipakai.";
+    pesan = "Kode mata kuliah sudah ada di server.";
+  } else if (!res.ok) {
+    pesan = `Server membalas HTTP ${res.status}.`;
+  }
+
+  return { status: res.status, data, fieldErrors, pesan };
+}
+
