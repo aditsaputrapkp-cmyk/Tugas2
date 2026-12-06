@@ -1,0 +1,35 @@
+{
+  "label": "sesudah-cors",
+  "catatan": [
+    {
+      "jenis": "console.info",
+      "teks": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "lokasi": {
+        "url": "webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js",
+        "line": 25630,
+        "column": 16,
+        "lineNumber": 25630,
+        "columnNumber": 16
+      },
+      "waktu": "2026-12-06T06:29:34.232Z"
+    },
+    {
+      "jenis": "console.error",
+      "teks": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "lokasi": {
+        "url": "http://localhost:3000/favicon.ico",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "waktu": "2026-12-06T06:29:34.326Z"
+    },
+    {
+      "jenis": "response",
+      "teks": "HTTP 200 http://localhost:8000/matkul",
+      "waktu": "2026-12-06T06:29:34.346Z"
+    }
+  ],
+  "teksHalaman": "Mata kuliah\n\nTotal SKS diambil: 0 dari batas 27 SKS.\n\nPengembangan Aplikasi Web\n\nIF25-22014\n3 SKS\n\nAmbil mata kuliah\nPengembangan Aplikasi Mobile\n\nIF25-22017\n3 SKS\n\nAmbil mata kuliah\nBasis Data\n\nIF25-21012\n3 SKS\n\nAmbil mata kuliah\nKerja Praktik\n\nIF25-21099\n2 SKS\n\nAmbil mata kuliah"
+}

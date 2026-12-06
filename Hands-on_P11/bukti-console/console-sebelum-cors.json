@@ -1,0 +1,59 @@
+{
+  "label": "sebelum-cors",
+  "catatan": [
+    {
+      "jenis": "console.info",
+      "teks": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "lokasi": {
+        "url": "webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js",
+        "line": 25630,
+        "column": 16,
+        "lineNumber": 25630,
+        "columnNumber": 16
+      },
+      "waktu": "2026-12-06T06:29:01.886Z"
+    },
+    {
+      "jenis": "console.error",
+      "teks": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "lokasi": {
+        "url": "http://localhost:3000/favicon.ico",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "waktu": "2026-12-06T06:29:01.991Z"
+    },
+    {
+      "jenis": "console.error",
+      "teks": "Access to fetch at 'http://localhost:8000/matkul' from origin 'http://localhost:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "lokasi": {
+        "url": "http://localhost:3000/",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "waktu": "2026-12-06T06:29:02.009Z"
+    },
+    {
+      "jenis": "requestfailed",
+      "teks": "GET http://localhost:8000/matkul -> net::ERR_FAILED",
+      "waktu": "2026-12-06T06:29:02.010Z"
+    },
+    {
+      "jenis": "console.error",
+      "teks": "Failed to load resource: net::ERR_FAILED",
+      "lokasi": {
+        "url": "http://localhost:8000/matkul",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "waktu": "2026-12-06T06:29:02.010Z"
+    }
+  ],
+  "teksHalaman": "Mata kuliah\n\nTotal SKS diambil: 0 dari batas 27 SKS.\n\nGagal memuat mata kuliah: Failed to fetch\n\nSumber data: http://localhost:8000/matkul"
+}

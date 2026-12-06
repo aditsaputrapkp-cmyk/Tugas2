@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ambilMatkul } from "../../../lib/matkul";
+import { BASE_API } from "../../../lib/matkul";
+
+const URL_MATKUL = `${BASE_API}/matkul`;
 
 export default function DetailMatkul() {
   const params = useParams();
@@ -16,11 +18,19 @@ export default function DetailMatkul() {
   useEffect(() => {
     let batal = false;
 
-    ambilMatkul()
-      .then((data) => {
+    fetch(URL_MATKUL)
+      .then((r) => {
+        if (!r.ok) {
+          throw new Error(`Server membalas HTTP ${r.status}`);
+        }
+        return r.json();
+      })
+      .then((hasil) => {
         if (batal) return;
-        setMatkul(data.find((m) => m.kode === kode) ?? null);
-        setGalat(null);
+        if (!Array.isArray(hasil)) {
+          throw new Error("Balasan server bukan array");
+        }
+        setMatkul(hasil.find((m) => m.kode === kode) ?? null);
       })
       .catch((e) => {
         if (!batal) setGalat(e.message);
@@ -44,7 +54,14 @@ export default function DetailMatkul() {
 
       {memuat && <p>Memuat mata kuliah...</p>}
 
-      {galat && <p role="alert">Gagal memuat mata kuliah: {galat}</p>}
+      {galat && (
+        <div role="alert">
+          <p>Gagal memuat mata kuliah: {galat}</p>
+          <p>
+            Sumber data: <code>{URL_MATKUL}</code>
+          </p>
+        </div>
+      )}
 
       {!memuat && !galat && !matkul && (
         <p role="alert">Mata kuliah dengan kode {kode} tidak ditemukan.</p>
