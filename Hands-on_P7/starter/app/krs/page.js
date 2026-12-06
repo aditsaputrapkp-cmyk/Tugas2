@@ -5,8 +5,6 @@ import Link from "next/link";
 import { useKrs } from "../../context/KrsContext";
 import { kirimMatkul } from "../../lib/matkul";
 
-const POLA_KODE = /^IF\d{2}-\d{5}$/;
-
 const AWAL = { kode: "", nama: "", sks: "3" };
 
 export default function HalamanKrs() {
@@ -27,30 +25,28 @@ export default function HalamanKrs() {
   function validasi(nilai) {
     const hasil = {};
 
+    // Klien hanya menahan isian yang jelas kosong dan pelanggaran batas SKS
+    // lokal. Aturan format kode, panjang nama, dan rentang SKS diserahkan ke
+    // FastAPI agar pesan yang tampil berasal dari respons 422 (detail[].msg),
+    // bukan dari aturan ganda yang bisa berbeda dengan server.
     if (!nilai.kode.trim()) {
       hasil.kode = "Kode wajib diisi.";
-    } else if (!POLA_KODE.test(nilai.kode.trim())) {
-      hasil.kode = "Format kode harus IF00-00000 (contoh IF25-22014).";
     }
 
     if (!nilai.nama.trim()) {
       hasil.nama = "Nama wajib diisi.";
-    } else if (nilai.nama.trim().length < 3) {
-      hasil.nama = "Nama minimal 3 huruf.";
+    }
+
+    if (!nilai.sks.trim()) {
+      hasil.sks = "SKS wajib diisi.";
     }
 
     const sks = Number(nilai.sks);
-    if (!nilai.sks.trim()) {
-      hasil.sks = "SKS wajib diisi.";
-    } else if (!Number.isInteger(sks) || sks < 1 || sks > 6) {
-      hasil.sks = "SKS harus bilangan bulat 1 sampai 6.";
-    }
-
-    if (!hasil.kode && pilihan.some((m) => m.kode === nilai.kode.trim())) {
-      hasil.kode = "Kode ini sudah ada di KRS.";
-    }
-
-    if (Object.keys(hasil).length === 0 && totalSks + sks > batasSks) {
+    if (
+      !hasil.sks &&
+      Object.keys(hasil).length === 0 &&
+      totalSks + sks > batasSks
+    ) {
       hasil.sks = `Melebihi batas ${batasSks} SKS (total sekarang ${totalSks}).`;
     }
 
