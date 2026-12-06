@@ -70,7 +70,9 @@ def tambah(m: MatkulIn):
         raise HTTPException(
             status_code=409, detail=f"Matkul dengan kode {m.kode} sudah ada"
         )
-    baru = {"id": len(DATA) + 1, **m.model_dump()}
+    # id baru diambil dari yang terbesar + 1 agar tidak bentrok setelah DELETE.
+    id_baru = max((d["id"] for d in DATA), default=0) + 1
+    baru = {"id": id_baru, **m.model_dump()}
     DATA.append(baru)
     return baru
 
