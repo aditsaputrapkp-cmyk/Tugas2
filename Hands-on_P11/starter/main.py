@@ -101,4 +101,3 @@ def hapus(kode: str):
     raise HTTPException(status_code=404, detail=f"Matkul {kode} tidak ditemukan")
 
 
-# TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
