@@ -117,6 +117,28 @@ def tambah_item(i: ItemIn, db: DB):
     return baru
 
 
+@app.put("/item/{item_id}", response_model=ItemOut)
+def ubah_item(item_id: int, i: ItemIn, db: DB):
+    # PUT = ganti seluruh isi item, jadi body-nya sama lengkap dengan POST.
+    item = db.get(Item, item_id)
+    if item is None:
+        raise HTTPException(404, "Item tidak ditemukan")
+
+    if db.get(Kategori, i.kategori_id) is None:
+        raise HTTPException(400, "Kategori tidak ditemukan")
+
+    for kolom, nilai in i.model_dump().items():
+        setattr(item, kolom, nilai)
+
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, "Judul item sudah ada")
+    db.refresh(item)
+    return item
+
+
 @app.delete("/item/{item_id}", status_code=204)
 def hapus_item(item_id: int, db: DB):
     item = db.get(Item, item_id)
