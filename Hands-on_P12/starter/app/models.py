@@ -12,3 +12,6 @@ class Matkul(Base):
     kode: Mapped[str] = mapped_column(String(12), unique=True)
     nama: Mapped[str] = mapped_column(Text)
     sks: Mapped[int]
+    # Kolom baru untuk Pengayaan Soal 2. Dibuat nullable agar baris lama
+    # tidak perlu diisi saat migrasi dijalankan.
+    deskripsi: Mapped[str | None] = mapped_column(Text, nullable=True)
