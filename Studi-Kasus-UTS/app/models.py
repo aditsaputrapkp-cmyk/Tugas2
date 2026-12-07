@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import ForeignKey, String, Text, func
+from sqlalchemy import ForeignKey, Index, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
@@ -35,3 +35,6 @@ class Item(Base):
 
     # Sisi "banyak": tiap item menunjuk satu kategori.
     kategori: Mapped["Kategori"] = relationship(back_populates="items")
+
+    # Index pada foreign key, sama dengan yang dibuat schema.sql.
+    __table_args__ = (Index("idx_item_kategori", "kategori_id"),)
