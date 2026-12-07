@@ -29,3 +29,8 @@ Thumbs.db
 # Draft jawaban pribadi: sengaja tidak di-commit
 DRAFT-*
 draft-*
+
+# Berkas kerja sementara saat menyusun laporan PDF
+Studi-Kasus-UTS/docs/_temp/
+Studi-Kasus-UTS/docs/pdf-preview/
+Studi-Kasus-UTS/docs/itera-logo.png
