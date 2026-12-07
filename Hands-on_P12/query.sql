@@ -59,8 +59,44 @@ INSERT INTO krs (mahasiswa_id, matkul_id, semester) VALUES
 
 
 -- ------------------------------------------------------------
--- 4. Pemeriksaan
+-- 4. Pemeriksaan awal setelah seed
 -- ------------------------------------------------------------
 SELECT * FROM mahasiswa ORDER BY id;
 SELECT * FROM matkul ORDER BY id;
 SELECT * FROM krs ORDER BY mahasiswa_id, matkul_id;
+
+
+-- ------------------------------------------------------------
+-- 5. Soal 1.1 Data diri
+--    A = 8, jadi jumlah matkul = 3 + (A mod 3) = 3 + 2 = 5.
+--    Nama dan NIM diisi sendiri, bukan data seed.
+-- ------------------------------------------------------------
+INSERT INTO mahasiswa (nim, nama)
+VALUES ('124140078', 'Adit Saputra')
+RETURNING id, nim, nama;
+
+-- id mahasiswa dan id matkul diambil lewat SELECT agar tidak perlu
+-- menulis angka id secara manual dan tidak salah bila id berubah.
+INSERT INTO krs (mahasiswa_id, matkul_id, semester)
+SELECT m.id, k.id, 3
+FROM mahasiswa m
+CROSS JOIN matkul k
+WHERE m.nim = '124140078'
+  AND k.kode IN (
+    'IF25-22014', 'IF25-22017', 'IF25-21012',
+    'IF25-21020', 'IF25-21099'
+  );
+
+-- Pemeriksaan hasil: harus 5 baris, semuanya semester 3.
+SELECT m.nim, m.nama, k.kode, k.nama AS matkul, k.sks, kr.semester
+FROM krs kr
+JOIN mahasiswa m ON m.id = kr.mahasiswa_id
+JOIN matkul k   ON k.id = kr.matkul_id
+WHERE m.nim = '124140078'
+ORDER BY k.kode;
+
+-- Total SKS harus 14, lebih dari 6 + B = 13 (dipakai di Soal 2.2).
+SELECT SUM(k.sks) AS total_sks
+FROM krs kr
+JOIN matkul k ON k.id = kr.matkul_id
+WHERE kr.mahasiswa_id = (SELECT id FROM mahasiswa WHERE nim = '124140078');
