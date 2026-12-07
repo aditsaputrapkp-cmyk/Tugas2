@@ -41,7 +41,11 @@ export default function Ringkas() {
         setPesan("Dibatalkan.");
       } else {
         setPesan("");
-        setGalat(e.message);
+        setGalat(
+          e.name === "TypeError"
+            ? "Tidak dapat menghubungi server. Pastikan API sudah berjalan, lalu coba lagi."
+            : e.message || "Terjadi kesalahan. Silakan coba lagi."
+        );
       }
     } finally {
       setMemuat(false);
