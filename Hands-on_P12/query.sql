@@ -122,3 +122,25 @@ JOIN matkul k    ON k.id = kr.matkul_id
 WHERE kr.semester = 3
 GROUP BY m.nama
 ORDER BY m.nama;
+
+
+-- ------------------------------------------------------------
+-- 7. Soal 2.2 Rekap total SKS per mahasiswa
+--    B = 7, jadi ambangnya 6 + B = 13.
+--    HAVING dipakai karena menyaring hasil SUM, bukan baris biasa.
+-- ------------------------------------------------------------
+SELECT m.nim, m.nama AS mahasiswa, SUM(k.sks) AS total_sks
+FROM krs kr
+JOIN mahasiswa m ON m.id = kr.mahasiswa_id
+JOIN matkul k    ON k.id = kr.matkul_id
+GROUP BY m.id, m.nim, m.nama
+HAVING SUM(k.sks) > 13
+ORDER BY total_sks DESC;
+
+-- Pembanding: tanpa HAVING, semua mahasiswa tampil (14, 9, 6, 3).
+SELECT m.nim, m.nama AS mahasiswa, SUM(k.sks) AS total_sks
+FROM krs kr
+JOIN mahasiswa m ON m.id = kr.mahasiswa_id
+JOIN matkul k    ON k.id = kr.matkul_id
+GROUP BY m.id, m.nim, m.nama
+ORDER BY total_sks DESC;
