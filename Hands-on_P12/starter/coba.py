@@ -9,7 +9,7 @@ with Session(engine) as db:
     for m in db.scalars(q):
         print(m.kode, m.nama)
 
-    baru = Matkul(kode="IF25-21030", nama="AI", sks=3)
+    baru = Matkul(kode="IF25-22016", nama="Inteligensi Buatan", sks=3)
     db.add(baru)
     db.commit()
     db.refresh(baru)
