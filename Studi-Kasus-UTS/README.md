@@ -93,8 +93,29 @@ Dokumentasi interaktif ada di `http://127.0.0.1:8000/docs`.
 | `GET` | `/item` | Daftar item; `?kategori_id=1` untuk menyaring |
 | `GET` | `/item/{id}` | Detail satu item, 404 bila tidak ada |
 | `POST` | `/item` | Tambah item, 409 bila judul sudah ada, 400 bila kategori tidak ada |
+| `PUT` | `/item/{id}` | Ubah seluruh isi item, 404 bila tidak ada, 409 bila judul bentrok |
 | `DELETE` | `/item/{id}` | Hapus item, 404 bila tidak ada |
 | `GET` | `/statistik` | Jumlah item per kategori (`GROUP BY` di database) |
+
+## Migrasi Alembic
+
+Skema juga tersedia sebagai migrasi Alembic, jadi tabel bisa dibuat ulang tanpa menjalankan `schema.sql`:
+
+```powershell
+.\.venv\Scripts\alembic.exe upgrade head      # buat tabel
+.\.venv\Scripts\alembic.exe current           # cek revisi aktif
+.\.venv\Scripts\alembic.exe downgrade -1      # batalkan migrasi terakhir
+.\.venv\Scripts\alembic.exe history --verbose # daftar revisi
+```
+
+`alembic/env.py` membaca `DATABASE_URL` dari `.env`, sedangkan `sqlalchemy.url` di `alembic.ini` sengaja dikosongkan agar password tidak ikut ter-commit.
+
+Dua hal yang **tidak** dihasilkan `--autogenerate` dan ditulis manual di berkas migrasi:
+
+1. **`CHECK` constraint** — Alembic tidak membandingkan CHECK constraint, jadi `item_judul_check` dan `item_kebutuhan_cahaya_check` ditambahkan lewat `op.create_check_constraint`.
+2. **`TIMESTAMPTZ`** — autogenerate menulis `sa.DateTime()` yang menjadi `TIMESTAMP` biasa. Diubah menjadi `sa.DateTime(timezone=True)` agar sesuai `schema.sql`.
+
+Untuk database yang tabelnya sudah dibuat `schema.sql`, jalankan `alembic stamp ab3a7d6f5280` lebih dulu supaya Alembic tahu tabelnya sudah ada dan tidak mencoba membuat ulang.
 
 ## Berkas
 
@@ -107,6 +128,8 @@ Dokumentasi interaktif ada di `http://127.0.0.1:8000/docs`.
 | `app/database.py` | `engine`, `Base`, `get_db()`; `DATABASE_URL` dibaca dari `.env` |
 | `app/models.py` | Class `Kategori` dan `Item` beserta relasinya |
 | `app/main.py` | Endpoint FastAPI |
+| `alembic/env.py` | Membaca `DATABASE_URL` dari `.env`, `target_metadata = Base.metadata` |
+| `alembic/versions/ab3a7d6f5280_*.py` | Migrasi pembuatan tabel `kategori` dan `item` |
 
 ## Keamanan password
 
