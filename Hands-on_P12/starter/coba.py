@@ -11,6 +11,6 @@ with Session(engine) as db:
 
     baru = Matkul(kode="IF25-22016", nama="Inteligensi Buatan", sks=3)
     db.add(baru)
-    db.commit()
+    # db.commit() sengaja dihapus untuk Soal 4.
     db.refresh(baru)
     print("id baru:", baru.id)
