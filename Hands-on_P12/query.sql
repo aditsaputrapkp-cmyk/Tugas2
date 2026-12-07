@@ -100,3 +100,25 @@ SELECT SUM(k.sks) AS total_sks
 FROM krs kr
 JOIN matkul k ON k.id = kr.matkul_id
 WHERE kr.mahasiswa_id = (SELECT id FROM mahasiswa WHERE nim = '124140078');
+
+
+-- ------------------------------------------------------------
+-- 6. Soal 2.1 KRS lengkap semester 3 (JOIN tiga tabel)
+--    krs jadi penghubung: mahasiswa_id -> mahasiswa.id,
+--    matkul_id -> matkul.id.
+-- ------------------------------------------------------------
+SELECT m.nama AS mahasiswa, k.nama AS matkul, k.sks
+FROM krs kr
+JOIN mahasiswa m ON m.id = kr.mahasiswa_id
+JOIN matkul k    ON k.id = kr.matkul_id
+WHERE kr.semester = 3
+ORDER BY m.nama, k.nama;
+
+-- Jumlah matkul dan total SKS per mahasiswa pada semester 3.
+SELECT m.nama AS mahasiswa, COUNT(*) AS jumlah_matkul, SUM(k.sks) AS total_sks
+FROM krs kr
+JOIN mahasiswa m ON m.id = kr.mahasiswa_id
+JOIN matkul k    ON k.id = kr.matkul_id
+WHERE kr.semester = 3
+GROUP BY m.nama
+ORDER BY m.nama;
